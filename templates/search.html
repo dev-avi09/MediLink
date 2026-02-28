@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediLink - Search Results</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">🏥 MediLink</div>
+        <div class="nav-links">
+            <a href="/dashboard" class="btn-logout">← Dashboard</a>
+            <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <div class="card">
+            <h2>Search Results for "{{ query }}"</h2>
+
+            <!-- Search again -->
+            <form action="/search" method="GET" class="search-form">
+                <input type="text" name="query" placeholder="Search again..." value="{{ query }}">
+                <button type="submit" class="btn-primary">Search</button>
+            </form>
+
+            {% if patients %}
+            <table class="table">
+                <thead>
+                    <tr>
+                        <th>Unique Code</th>
+                        <th>Name</th>
+                        <th>Age</th>
+                        <th>Gender</th>
+                        <th>Contact</th>
+                        <th>Action</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for patient in patients %}
+                    <tr>
+                        <td><span class="code-badge">{{ patient.unique_code }}</span></td>
+                        <td>{{ patient.name }}</td>
+                        <td>{{ patient.age }}</td>
+                        <td>{{ patient.gender }}</td>
+                        <td>{{ patient.contact }}</td>
+                        <td><a href="/patient/{{ patient.id }}" class="btn-primary">View</a></td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+            {% else %}
+            <p class="no-records">No patients found for "{{ query }}"</p>
+            {% endif %}
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>

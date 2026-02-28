@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MediLink - Dashboard</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <nav>
+        <div class="nav-brand">🏥 MediLink</div>
+        <div class="nav-links">
+            <span>Welcome, Dr. {{ doctor_name }}</span>
+            <a href="/logout" class="btn-logout">Logout</a>
+        </div>
+    </nav>
+
+    <main class="dashboard">
+        <h2>Dashboard</h2>
+
+        <!-- Search Section -->
+        <div class="card">
+            <h3>🔍 Search Patient</h3>
+            <form action="/search" method="GET" class="search-form">
+                <input type="text" name="query" placeholder="Search by name or unique code">
+                <button type="submit" class="btn-primary">Search</button>
+            </form>
+        </div>
+
+        <!-- Symptom Search -->
+        <div class="card">
+            <h3>🩺 Search by Symptoms</h3>
+            <div class="search-form">
+                <input type="text" id="symptomInput" placeholder="Enter symptom e.g. fever, headache">
+                <button onclick="searchSymptoms()" class="btn-primary">Search</button>
+            </div>
+            <div id="symptomResults" class="results-table"></div>
+        </div>
+
+        <!-- Add Patient Section -->
+        <div class="card">
+            <h3>➕ Add New Patient</h3>
+            <form id="addPatientForm" class="patient-form">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Full Name</label>
+                        <input type="text" name="name" placeholder="Patient name" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Age</label>
+                        <input type="number" name="age" placeholder="Age" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>Gender</label>
+                        <select name="gender">
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>Contact</label>
+                        <input type="text" name="contact" placeholder="Phone number">
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Add Patient</button>
+            </form>
+            <div id="patientCode" class="success-msg" style="display:none;"></div>
+        </div>
+    </main>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
